@@ -1,3 +1,5 @@
+import { logout } from '../../features/authentication/service/authenticationService';
+
 export default function Menu() {
 
     return (
@@ -39,6 +41,22 @@ export default function Menu() {
                         <li><a href="#">Cadastrar</a></li>
                     </ul>
                 </div>
+
+                <button popoverTarget="menu-votos"> <strong> Voto </strong> </button>
+                <div id="menu-votos" popover="auto">
+                    <ul className="menu">
+                        <li><a href="#">Listar</a></li>
+                        <li><a href="#">Cadastrar</a></li>
+                    </ul>
+                </div>
+<button className="btn btn-ghost">
+                   <a
+                       href="/"
+                       onClick={logout}
+                   >
+                       Logout
+                   </a>
+               </button>
 
             </div>
 
