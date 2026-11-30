@@ -1,1 +1,1 @@
-export const MAPPING_CONTROLLER_CLIENTE = "/api/empresa";
+export const MAPPING_CONTROLLER_EMPRESA = "/api/empresa";
