@@ -10,6 +10,8 @@ import VotoPage from "./features/voto/page/VotoPage";
 import VotoForm from "./features/voto/page/VotoForm";
 import AuthenticationForm from "./features/authentication/page/AuthenticationForm";
 import ProtectedRoute from "./shared/util/ProtectedRoute";
+import CategoriaProdutoPage from "./features/categoriaproduto/page/CategoriaProdutoPage";
+import CategoriaProdutoForm from "./features/categoriaproduto/page/CategoriaProdutoForm";
 
 
 
@@ -60,6 +62,22 @@ export default function Router() {
             <EmpresaForm />
           </ProtectedRoute>
         } />
+       <Route
+  path="/categoria"
+  element={
+    <ProtectedRoute>
+      <CategoriaProdutoPage />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/categoria-form/:idCategoria?"
+  element={
+    <ProtectedRoute>
+      <CategoriaProdutoForm />
+    </ProtectedRoute>
+  }
+/>
         <Route path="/voto" element={<VotoPage />} />
         <Route path="/voto-form/:idVoto?" element={<VotoForm />} />
 

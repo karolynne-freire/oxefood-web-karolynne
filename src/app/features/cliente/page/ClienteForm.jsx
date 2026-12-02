@@ -19,7 +19,9 @@ export default function ClienteForm() {
         cpf: "",
         foneCelular: "",
         foneFixo: "",
-        dataNascimento: ""
+        dataNascimento: "",
+        email: "",
+        password: ""
     });
 
     useEffect(() => {
@@ -46,7 +48,9 @@ export default function ClienteForm() {
                 cpf: data.cpf ?? "",
                 foneCelular: data.foneCelular ?? "",
                 foneFixo: data.foneFixo ?? "",
-                dataNascimento: data.dataNascimento ?? ""
+                dataNascimento: data.dataNascimento ?? "",
+                email: data.usuario?.username ?? "",
+    password: ""
             });
 
         } catch (erro) {
@@ -190,6 +194,37 @@ export default function ClienteForm() {
                                         />
                                     </fieldset>
 
+                                </div>
+                                <div className="flex w-full">
+                                    <div className="card rounded-box grid grow p-8" style={{ padding: '30px' }}>
+                                        <fieldset className="fieldset w-full">
+                                            <label className="fieldset-legend" htmlFor="email">Email</label>
+                                            <input
+                                                type="email"
+                                                id="email"
+                                                className="input input-bordered w-full"
+                                                value={cliente.email}
+                                                onChange={(e) =>
+                                                    setCliente({ ...cliente, email: e.target.value })
+                                                }
+                                            />
+                                        </fieldset>
+                                    </div>
+
+                                    <div className="card rounded-box grid grow p-8" style={{ padding: '30px' }}>
+                                        <fieldset className="fieldset w-full">
+                                            <label className="fieldset-legend" htmlFor="password">Senha</label>
+                                            <input
+                                                type="password"
+                                                id="password"
+                                                className="input input-bordered w-full"
+                                                value={cliente.password}
+                                                onChange={(e) =>
+                                                    setCliente({ ...cliente, password: e.target.value })
+                                                }
+                                            />
+                                        </fieldset>
+                                    </div>
                                 </div>
                             </div>
                             <div className="flex w-full" >

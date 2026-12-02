@@ -8,8 +8,8 @@ import { formatarData } from "../../../shared/util/dateUtils";
 import { listar, remover, buscarPorId} from "../../../shared/services/crudService";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { MAPPING_CONTROLLER_CLIENTE } from "../service/clienteService";
-
+import {filtrar, MAPPING_CONTROLLER_CLIENTE } from "../service/clienteService";
+import FilterButton from "../../../shared/components/FilterButton";
 
 
 
@@ -23,9 +23,14 @@ export default function ClientePage() {
         cpf: "",
         foneCelular: "",
         foneFixo: "",
-        dataNascimento: ""
+        dataNascimento: "",
+        email: "",
+        password: ""
     });
 
+const [menuFiltro, setMenuFiltro] = useState();
+const [nome, setNome] = useState();
+const [cpf, setCpf] = useState();
 
     useEffect(() => {
         carregar();
@@ -35,6 +40,7 @@ export default function ClientePage() {
         const data = await listar(MAPPING_CONTROLLER_CLIENTE);
         setLista(data);
     }
+    
 
     function editar(id) {
 
@@ -76,7 +82,9 @@ async function detalhar(id) {
             cpf: data.cpf ?? "",
             foneCelular: data.foneCelular ?? "",
             foneFixo: data.foneFixo ?? "",
-            dataNascimento: data.dataNascimento ?? ""
+            dataNascimento: data.dataNascimento ?? "",
+            email: data.usuario?.username ?? "",
+    password: ""
         });
 
         document.getElementById('modal-detalhar').showModal()
@@ -84,6 +92,39 @@ async function detalhar(id) {
     } catch (erro) {
         toast.error("Erro ao carregar cliente.");
     }
+}
+
+function handleMenuFiltro() {
+    if (menuFiltro === true) {
+        setMenuFiltro(false);
+    } else {
+        setMenuFiltro(true);
+    }
+}
+
+function handleChangeNome(value) {
+    filtrarClientes(value, cpf);
+}
+
+function handleChangeCpf(value) {
+    filtrarClientes(nome, value);
+}
+
+async function filtrarClientes(nomeParam, cpfParam) {
+    let formData = new FormData();
+
+    if (nomeParam !== undefined) {
+        setNome(nomeParam);
+        formData.append('nome', nomeParam);
+    }
+
+    if (cpfParam !== undefined) {
+        setCpf(cpfParam);
+        formData.append('cpf', cpfParam);
+    }
+
+    const data = await filtrar(formData);
+    setLista(data);
 }
 
 
@@ -99,12 +140,55 @@ async function detalhar(id) {
             <div style={{ marginTop: '40px', marginLeft: '10%', marginRight: '10%' }}>
                 <div className="overflow-x-auto shadow-sm">
                     <div className="flex items-center justify-between mb-6" style={{ marginTop: '20px', marginLeft: '10px', marginRight: '10px' }}>
-                        <h1 className="text-3xl font-bold text-gray-800">
-                            Clientes
-                        </h1>
-                        <NewButton destino="/cliente-form" />
-                    </div>
-                    <div className="divider divider-info" />
+    <h1 className="text-3xl font-bold text-gray-800">
+        Clientes
+    </h1>
+
+    <div className="flex items-center gap-2">
+        <FilterButton onClick={() => handleMenuFiltro()} />
+        <NewButton destino="/cliente-form" />
+    </div>
+</div>
+
+{menuFiltro ?
+
+    <div className="overflow-x-auto" style={{ padding: '30px' }}>
+
+        <div className="flex w-full">
+            <div className="card rounded-box grid grow p-8" style={{ padding: '10px' }}>
+
+                <fieldset className="fieldset w-full">
+                    <label className="fieldset-legend" htmlFor="nome">Nome</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        className="input input-bordered w-full"
+                        value={nome}
+                        onChange={e => handleChangeNome(e.target.value)}
+                    />
+                </fieldset>
+            </div>
+
+            <div className="card rounded-box grid grow p-8" style={{ padding: '10px' }}>
+
+                <fieldset className="fieldset w-full">
+                    <label className="fieldset-legend" htmlFor="cpf">CPF</label>
+                    <input
+                        type="text"
+                        id="cpf"
+                        className="input input-bordered w-full"
+                        value={cpf}
+                        onChange={e => handleChangeCpf(e.target.value)}
+                    />
+                </fieldset>
+            </div>
+        </div>
+
+    </div>
+
+: ""}
+
+<div className="divider divider-info" />
                     <div className="overflow-x-auto" style={{ marginTop: '30px' }}>
                         <table className="table table-zebra">
                             <thead>
@@ -155,6 +239,10 @@ async function detalhar(id) {
                     <p className="py-4">
                         <strong>Fone Celular:</strong> {cliente.foneCelular}
                     </p>
+                    <p className="py-4">
+    <strong>Email:</strong> {cliente.email}
+</p>
+                   
                     <div className="modal-action">
                         <form method="dialog">
                             {/* if there is a button in form, it will close the modal */}

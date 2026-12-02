@@ -100,6 +100,7 @@ export default function EmpresaPage() {
             <table className="table table-zebra">
               <thead>
                 <tr style={{ textAlign: "center" }}>
+                  <th>Empresa</th>
                   <th>Nome Fantasia</th>
                   <th>CNPJ</th>
                   <th>Telefone</th>
@@ -109,6 +110,13 @@ export default function EmpresaPage() {
               <tbody>
                 {lista.map((item) => (
                   <tr key={item.id}>
+                    <td style={{textAlign: 'center'}}> 
+                        <img
+                            src={`/imagens_cadastradas/${produto.imagem}`}
+                            alt="Imagem do produto"
+                            className="w-40 h-40 object-contain border border-gray-300 rounded-lg p-2"
+                        />
+                    </td>
                     <td style={{ width: "40%" }}>
                       {item.nomeFantasia || item.nomeEmpresarial}
                     </td>
